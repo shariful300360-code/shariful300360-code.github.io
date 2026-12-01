@@ -1,0 +1,587 @@
+
+      :root {
+        color-scheme: light;
+        --paper: #ffffff;
+        --paper-deep: #efdcae;
+        --card: #fffdf4;
+        --ink: #2a1a0c;
+        --ink-soft: #6b4a26;
+        --accent: #b34a0c;
+        --accent-soft: #d96c1e;
+        --ochre: #a86e06;
+        --turmeric: #d99a16;
+        --madder: #a52a1c;
+        --indigo: #2f4361;
+        --line: #dfc28c;
+        --shrine-band: #241430;
+        --shrine-ink: #f3e7cd;
+      }
+      
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #000000;
+        --paper-deep: #050505;
+        --card: #0a0a0a;
+        --ink: #f2e4c4;
+        --ink-soft: #cda972;
+        --accent: #f08c3c;
+        --accent-soft: #eda87e;
+        --ochre: #e8b13c;
+        --turmeric: #e8b13c;
+        --madder: #e0684f;
+        --indigo: #93a9cf;
+        --line: #4d3517;
+        --shrine-band: #000000;
+        --shrine-ink: #f3e7cd;
+      }
+      
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 1.075rem;
+        line-height: 1.65;
+      }
+      .bn { font-family: "Noto Serif Bengali", "Source Serif 4", serif; }
+      h1, h2, h3, .display {
+        font-family: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
+        line-height: 1.08;
+        margin: 0;
+      }
+      p { margin: 0 0 1em; }
+      a { color: var(--accent); }
+      img { max-width: 100%; display: block; }
+
+      /* ---------- nav ---------- */
+      nav.topnav {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav.topnav ul {
+        list-style: none; margin: 0 auto; padding: 0 1rem;
+        max-width: 72rem; display: flex; flex-wrap: wrap;
+        align-items: center; gap: 0.25rem 1.4rem;
+      }
+      nav.topnav a {
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+        color: var(--ink); text-decoration: none;
+        font-family: "Cormorant Garamond", serif; font-weight: 600;
+        font-size: 1.08rem; letter-spacing: 0.04em;
+      }
+      nav.topnav a:hover { color: var(--accent); }
+
+      .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+      section { padding: 3.5rem 0 1rem; }
+      .sec-head { max-width: 44rem; margin-bottom: 2rem; }
+      .sec-head h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+      .sec-head h2 .bn { font-size: 0.62em; color: var(--accent); font-weight: 600; }
+      .sec-head p.lede { font-size: 1.15rem; color: var(--ink-soft); margin-top: 0.6rem; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        display: grid; gap: 2.5rem; align-items: center;
+        padding: 3.5rem 0 3rem;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 56rem) {
+        .hero { grid-template-columns: 1.15fr 0.85fr; }
+      }
+      .hero .bn-name {
+        font-family: "Noto Serif Bengali", serif;
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+        color: var(--accent); font-weight: 600; letter-spacing: 0.02em;
+      }
+      .hero h1 { font-size: clamp(3.4rem, 10vw, 6.2rem); font-weight: 700; letter-spacing: 0.01em; }
+      .hero .dates {
+        font-family: "Cormorant Garamond", serif; font-size: 1.35rem;
+        color: var(--ink-soft); letter-spacing: 0.06em; margin: 0.4rem 0 1.2rem;
+      }
+      .hero .intro { font-size: 1.16rem; max-width: 36rem; }
+      .hero figure { margin: 0; }
+      .hero figure img {
+        width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+        border: 1px solid var(--line);
+        box-shadow: 0.6rem 0.6rem 0 var(--paper-deep);
+      }
+      .hero figcaption, figure figcaption {
+        font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.7rem; line-height: 1.45;
+      }
+      .hero-quote {
+        border-top: 2px solid var(--accent);
+        margin-top: 1.6rem; padding-top: 1.1rem; max-width: 36rem;
+      }
+      .hero-quote .bn { font-size: 1.45rem; font-weight: 600; line-height: 1.5; }
+      .hero-quote .tr { font-style: italic; color: var(--ink-soft); margin-top: 0.3rem; }
+
+      /* ---------- facts strip ---------- */
+      .facts {
+        display: grid; gap: 1px; background: var(--line);
+        border: 1px solid var(--line);
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 56rem) { .facts { grid-template-columns: repeat(4, 1fr); } }
+      .facts div { background: var(--card); padding: 1.1rem 1.2rem; }
+      .facts dt {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.82rem;
+        color: var(--accent); margin-bottom: 0.25rem;
+      }
+      .facts dd { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+
+      /* ---------- prose & timeline ---------- */
+      .prose { max-width: 46rem; }
+      .prose p { font-size: 1.1rem; }
+      .timeline { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 46rem; }
+      .timeline li {
+        display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem;
+        padding: 1.1rem 0; border-top: 1px solid var(--line);
+      }
+      .timeline .when {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: 1.25rem; color: var(--accent); line-height: 1.25;
+      }
+      .timeline h3 { font-size: 1.45rem; font-weight: 700; margin-bottom: 0.3rem; }
+      .timeline p { color: var(--ink-soft); margin: 0; font-size: 1.02rem; }
+      @media (max-width: 34rem) {
+        .timeline li { grid-template-columns: 1fr; gap: 0.3rem; }
+      }
+
+      /* ---------- philosophy ---------- */
+      .concepts { display: grid; gap: 2.2rem 3rem; grid-template-columns: 1fr; }
+      @media (min-width: 56rem) { .concepts { grid-template-columns: 1fr 1fr; } }
+      .concept h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.15rem; }
+      .concept h3 .bn { color: var(--accent); font-size: 0.78em; }
+      .concept p { color: var(--ink-soft); margin: 0; }
+      .concept .verse { color: var(--ink); font-style: italic; margin-top: 0.6rem; }
+      .concept .verse .bn { font-style: normal; font-weight: 600; display: block; font-size: 1.12rem; }
+
+      /* ---------- songs ---------- */
+      .song-list { border-top: 1px solid var(--line); max-width: 52rem; }
+      .song { border-bottom: 1px solid var(--line); }
+      .song > button {
+        width: 100%; background: none; border: 0; cursor: pointer;
+        display: flex; align-items: baseline; gap: 1rem; text-align: left;
+        padding: 1.05rem 0.25rem; min-height: 3.5rem; color: var(--ink);
+        font-family: inherit;
+      }
+      .song > button .no {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        color: var(--ochre); font-size: 1.15rem; min-width: 1.8rem;
+      }
+      .song > button .t {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(1.35rem, 3.4vw, 1.7rem); line-height: 1.15; flex: 1;
+      }
+      .song > button .chev { color: var(--accent); font-size: 1.3rem; transition: transform 0.25s ease; }
+      .song.open > button .chev { transform: rotate(45deg); }
+      @media (prefers-reduced-motion: reduce) { .song > button .chev { transition: none; } }
+      .song .panel { display: none; padding: 0 0.25rem 1.5rem 2.8rem; max-width: 44rem; }
+      .song.open .panel { display: block; }
+      @media (max-width: 34rem) { .song .panel { padding-left: 0.25rem; } }
+      .song .panel .bn-lines { font-size: 1.28rem; font-weight: 600; line-height: 1.7; }
+      .song .panel .translit { font-style: italic; color: var(--ink-soft); margin-top: 0.5rem; }
+      .song .panel .transl { margin-top: 0.7rem; font-size: 1.1rem; }
+      .song .panel .transl::before {
+        content: "— "; color: var(--accent); font-weight: 700;
+      }
+      .song .panel .note {
+        margin-top: 0.8rem; font-size: 0.98rem; color: var(--ink-soft);
+        border-left: 3px solid var(--ochre); padding-left: 0.9rem;
+      }
+
+      .song-tools { max-width: 52rem; margin-bottom: 1.6rem; }
+      .song-tools label { display: block; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 0.4rem; }
+      .song-tools input {
+        width: 100%; padding: 0.7rem 0.9rem; min-height: 3rem;
+        font: inherit; color: var(--ink); background: var(--card);
+        border: 1px solid var(--line); border-radius: 0.35rem;
+      }
+      .song-tools input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .song-count { color: var(--ink-soft); font-size: 0.95rem; margin: 0.5rem 0 0; }
+      .song > button .t-bn { display: block; font-size: 0.62em; color: var(--accent); font-weight: 600; margin-top: 0.15rem; }
+      .song .panel h4.lbl { font-family: "Cormorant Garamond", serif; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 0.45rem; }
+      .song .panel h4.lbl:first-child { margin-top: 0; }
+      .song .panel .en-lines { font-size: 1.05rem; line-height: 1.6; margin: 0; }
+      .song .panel .sum { margin-top: 1rem; border-left: 3px solid var(--ochre); padding-left: 0.9rem; }
+      .song .panel .sum .sum-tag { display: block; font-family: "Cormorant Garamond", serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; color: var(--ochre); margin-bottom: 0.25rem; }
+      .song .panel .sum p { margin: 0; font-size: 1rem; color: var(--ink-soft); }
+      .song .panel .sum p.bn { color: var(--ink); font-size: 1.05rem; }
+      .songs-note { max-width: 46rem; color: var(--ink-soft); margin-top: 1.6rem; }
+      /* songs — top 10 on the page, the rest inside the All Songs expander */
+      #songList.is-collapsed .extra-song { display: none; }
+      .all-songs-toggle {
+        display: flex; align-items: center; gap: 1rem; width: 100%; max-width: 52rem;
+        margin-top: 1.4rem; padding: 1rem 1.2rem; min-height: 3.75rem;
+        background: var(--card); color: var(--ink); cursor: pointer; text-align: left;
+        border: 2px dashed var(--ochre); border-radius: 0.4rem; font-family: inherit;
+      }
+      .all-songs-toggle:hover { border-color: var(--accent); }
+      .all-songs-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .all-songs-toggle .ast-main { flex: 1; }
+      .all-songs-toggle .ast-label {
+        display: block; font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: 1.55rem; line-height: 1.15;
+      }
+      .all-songs-toggle .ast-label .bn { color: var(--accent); font-size: 0.72em; }
+      .all-songs-toggle .ast-sub { display: block; color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.15rem; }
+      .all-songs-toggle .ast-arrow { color: var(--accent); font-size: 1.6rem; transition: transform 0.25s ease; }
+      .all-songs-toggle.open .ast-arrow { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .all-songs-toggle .ast-arrow { transition: none; } }
+      @media print {
+        #songList .extra-song { display: block !important; }
+        .all-songs-toggle { display: none; }
+      }
+
+      /* ---------- akhra band ---------- */
+      .band { background: var(--shrine-band); color: var(--shrine-ink); margin-top: 4rem; }
+      .band section { padding: 3.5rem 0 3.5rem; }
+      .band h2 { color: var(--shrine-ink); }
+      .band h2 .bn { color: var(--ochre); }
+      .band .sec-head p.lede { color: #d8c49c; }
+      .band-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+      @media (min-width: 56rem) { .band-grid { grid-template-columns: 1.1fr 0.9fr; } }
+      .band figure { margin: 0 0 2rem; }
+      .band figure img { border: 1px solid #57401f; }
+      .band figcaption { color: #c9b183; }
+      .band .prose p { color: #eadfc2; }
+      .band dl.visit { margin: 1.5rem 0 0; }
+      .band dl.visit div { padding: 0.8rem 0; border-top: 1px solid #57401f; display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; }
+      .band dl.visit dt { font-family: "Cormorant Garamond", serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; color: var(--ochre); padding-top: 0.2rem; }
+      .band dl.visit dd { margin: 0; }
+      @media (max-width: 34rem) { .band dl.visit div { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+      /* ---------- legacy & footer ---------- */
+      .legacy-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 56rem) { .legacy-grid { grid-template-columns: 0.85fr 1.15fr; } }
+      .legacy-grid figure { margin: 0; }
+      .legacy-grid figure img { border: 1px solid var(--line); }
+      footer {
+        margin-top: 4.5rem; border-top: 1px solid var(--line);
+        padding: 2rem 0 3rem; color: var(--ink-soft); font-size: 0.95rem;
+      }
+      footer .wrap { display: grid; gap: 0.6rem; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+      footer a { min-height: 2rem; display: inline-flex; align-items: center; }
+
+      /* ---------- Baul heritage decoration ---------- */
+      ::selection { background: var(--turmeric); color: #2a1a0c; }
+
+      /* kantha patchwork strip — blocks of gerua, turmeric, madder, indigo */
+      .patchwork {
+        height: 0.65rem;
+        background: linear-gradient(90deg,
+          var(--accent-soft) 0 12.5%, var(--turmeric) 0 25%,
+          var(--madder) 0 37.5%, var(--indigo) 0 50%,
+          var(--accent-soft) 0 62.5%, var(--turmeric) 0 75%,
+          var(--madder) 0 87.5%, var(--indigo) 0 100%);
+        border-bottom: 2px dashed color-mix(in srgb, var(--paper) 65%, transparent);
+      }
+      .band .patchwork { border-bottom-color: color-mix(in srgb, #000 35%, transparent); }
+
+      /* ektara motif */
+      .ektara { width: auto; flex: none; }
+      .hero-mark { display: flex; align-items: center; gap: 0.9rem; }
+      .hero-mark .ektara { height: 4.4rem; }
+      .foot-mark { display: flex; align-items: center; gap: 0.7rem; }
+      .foot-mark .ektara { height: 2.8rem; }
+
+      /* hero — warm gerua wash and a stitched folk frame on the portrait */
+      .hero {
+        background: radial-gradient(58rem 30rem at 88% -10%,
+          color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 62%);
+      }
+      .hero figure img {
+        border: none;
+        outline: none;
+        box-shadow: none;
+        object-fit: contain;
+        object-position: 50% 50%;
+      }
+      .hero-quote { border-top: 3px dashed var(--accent); }
+
+      /* alpana diamond before every section heading */
+      .sec-head h2::before {
+        content: ""; display: inline-block;
+        width: 0.42em; height: 0.42em; margin-right: 0.32em;
+        transform: rotate(45deg) translateY(-0.06em);
+        background: var(--turmeric);
+        border: 0.055em solid var(--madder);
+        box-shadow: 0.09em 0.09em 0 var(--accent-soft);
+      }
+
+      /* facts strip — patchwork tints, one colour per cell */
+      .facts div:nth-child(1) { background: color-mix(in srgb, var(--accent-soft) 15%, var(--card)); }
+      .facts div:nth-child(2) { background: color-mix(in srgb, var(--turmeric) 16%, var(--card)); }
+      .facts div:nth-child(3) { background: color-mix(in srgb, var(--madder) 11%, var(--card)); }
+      .facts div:nth-child(4) { background: color-mix(in srgb, var(--indigo) 13%, var(--card)); }
+      .facts dt { color: var(--madder); }
+      .facts div:nth-child(2) dt { color: var(--ochre); }
+      .facts div:nth-child(3) dt { color: var(--accent); }
+      .facts div:nth-child(4) dt { color: var(--indigo); }
+
+      /* timeline — kantha running stitch */
+      .timeline li { border-top: 2px dashed var(--line); }
+      .timeline li:nth-child(4n+2) .when { color: var(--madder); }
+      .timeline li:nth-child(4n+3) .when { color: var(--ochre); }
+      .timeline li:nth-child(4n) .when { color: var(--indigo); }
+
+      /* philosophy — each concept in its own dye colour */
+      .concept:nth-child(4n+1) h3 { color: var(--accent); }
+      .concept:nth-child(4n+2) h3 { color: var(--madder); }
+      .concept:nth-child(4n+3) h3 { color: var(--indigo); }
+      .concept:nth-child(4n) h3 { color: var(--ochre); }
+      .concept h3 .bn { color: var(--ink-soft); }
+      .concept { border-top: 2px dashed var(--line); padding-top: 1.1rem; }
+
+      /* songs — stitched dividers, dye-cycled numbers */
+      .song-list { border-top: 2px dashed var(--line); }
+      .song { border-bottom: 2px dashed var(--line); }
+      .song:nth-child(4n+2) > button .no { color: var(--madder); }
+      .song:nth-child(4n+3) > button .no { color: var(--ochre); }
+      .song:nth-child(4n) > button .no { color: var(--indigo); }
+      .song .panel .sum { border-left: 3px dashed var(--ochre); }
+      .song-tools input { border: 2px dashed var(--line); background: var(--card); }
+      .song-tools input:focus { border-style: solid; }
+
+      /* akhra band — deep indigo-plum night, saffron headings */
+      .band {
+        background: linear-gradient(168deg, var(--shrine-band) 0%, #3a1508 78%, #471b08 100%);
+      }
+      .band h2 .bn { color: var(--turmeric); }
+      .band dl.visit dt { color: var(--turmeric); }
+
+      /* nav + footer colour touches */
+      nav.topnav { border-bottom: 2px dashed var(--line); }
+      nav.topnav li:nth-child(4n+2) a:hover { color: var(--madder); }
+      nav.topnav li:nth-child(4n+3) a:hover { color: var(--ochre); }
+      nav.topnav li:nth-child(4n) a:hover { color: var(--indigo); }
+      footer { border-top: none; }
+
+      /* ---------- explore with a local guide ---------- */
+      .guide-grid { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+      @media (min-width: 56rem) { .guide-grid { grid-template-columns: 1fr 1fr; } }
+      .guide-card {
+        border: 2px dashed var(--line); background: var(--card);
+        padding: 1.3rem 1.4rem;
+      }
+      .guide-card h3 { font-size: 1.45rem; font-weight: 700; margin-bottom: 0.35rem; }
+      .guide-card h3 .bn { color: var(--accent); font-size: 0.8em; }
+      .guide-card:nth-child(4n+2) h3 { color: var(--madder); }
+      .guide-card:nth-child(4n+3) h3 { color: var(--indigo); }
+      .guide-card:nth-child(4n) h3 { color: var(--ochre); }
+      .guide-card p { color: var(--ink-soft); margin: 0; }
+      .guide-notes { max-width: 46rem; margin-top: 2.2rem; }
+      .guide-notes h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+      .guide-notes ul { margin: 0; padding-left: 1.3rem; }
+      .guide-notes li { margin-bottom: 0.45rem; color: var(--ink-soft); }
+      .guide-notes li strong { color: var(--ink); }
+      .contact-block {
+        margin-top: 2.2rem; max-width: 46rem;
+        border: 2px dashed var(--ochre);
+        background: color-mix(in srgb, var(--turmeric) 9%, var(--card));
+        padding: 1.4rem 1.5rem;
+      }
+      .contact-block h3 { font-size: 1.55rem; font-weight: 700; margin-bottom: 0.35rem; }
+      .contact-block > p { color: var(--ink-soft); margin: 0; }
+      .contact-rows { display: grid; gap: 1.1rem; grid-template-columns: 1fr; margin: 1.1rem 0 0; }
+      @media (min-width: 40rem) { .contact-rows { grid-template-columns: 1fr; } }
+      .contact-rows dt {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.82rem;
+        color: var(--madder); margin-bottom: 0.2rem;
+      }
+      .contact-rows dd { margin: 0; font-size: 1.12rem; }
+      .contact-rows a { font-weight: 600; }
+
+      /* ---------- action buttons ---------- */
+      .btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.3rem; }
+      .btn-book, .btn-wa {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        min-height: 3rem; padding: 0.65rem 1.35rem;
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: 1.18rem; letter-spacing: 0.02em; line-height: 1.2;
+        text-decoration: none; border-radius: 0.4rem;
+      }
+      .btn-book { background: var(--madder); color: #fff6e6; border: 2px solid var(--madder); }
+      .btn-book:hover { background: var(--accent); border-color: var(--accent); color: #fff6e6; }
+      .btn-wa { background: #25d366; color: #08351c; border: 2px solid #128c4b; }
+      .btn-wa:hover { background: #1fbf5b; color: #08351c; }
+      .btn-wa svg { width: 1.25rem; height: 1.25rem; flex: none; }
+      .hero-actions { margin-top: 1.9rem; }
+
+      /* ---------- artwork figures ---------- */
+      .art-fig { margin: 0 0 1.6rem; }
+      .art-fig img { border: 1px solid var(--line); width: 100%; }
+      .art-fig figcaption { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.6rem; line-height: 1.45; }
+      .art-fig.narrow { max-width: 17rem; }
+      .art-fig.medium { max-width: 26rem; }
+      @media (min-width: 56rem) {
+        .art-fig.float-r { float: right; width: 19rem; margin: 0.3rem 0 1.2rem 2rem; }
+      }
+
+      /* ---------- booking page ---------- */
+      body.booking-on > nav.topnav,
+      body.booking-on > .patchwork,
+      body.booking-on > .wrap,
+      body.booking-on > .band { display: none; }
+      #bookingView .back-link {
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+        font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.1rem;
+      }
+      .book-head { display: grid; gap: 2.2rem; grid-template-columns: 1fr; padding: 1.5rem 0 0.5rem; align-items: start; }
+      @media (min-width: 56rem) { .book-head { grid-template-columns: 1.12fr 0.88fr; } }
+      .book-head h2 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; }
+      .book-head h2 .bn { display: block; font-size: 0.5em; color: var(--accent); margin-top: 0.35rem; }
+      .book-head .lede { font-size: 1.15rem; color: var(--ink-soft); margin-top: 0.8rem; }
+      .price-line { display: flex; align-items: baseline; gap: 0.7rem; margin-top: 1.4rem; flex-wrap: wrap; }
+      .price-line .amount {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(3rem, 8vw, 4.2rem); color: var(--madder); line-height: 1;
+      }
+      .price-line .per { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.4rem; color: var(--ink); }
+      .price-line .covers { color: var(--ink-soft); font-size: 1rem; }
+      .book-form { display: grid; gap: 1rem; max-width: 36rem; margin-top: 0.5rem; }
+      .book-form label { display: block; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.12rem; margin-bottom: 0.35rem; }
+      .book-form input, .book-form textarea {
+        width: 100%; padding: 0.7rem 0.9rem; min-height: 3rem;
+        font: inherit; color: var(--ink); background: var(--card);
+        border: 2px dashed var(--line); border-radius: 0.35rem;
+      }
+      .book-form input:focus, .book-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-style: solid; }
+      .book-form button[type="submit"] { justify-self: start; cursor: pointer; font-family: "Cormorant Garamond", serif; }
+      .book-msg {
+        border: 2px dashed var(--ochre); background: color-mix(in srgb, var(--turmeric) 9%, var(--card));
+        padding: 1rem 1.1rem; font-size: 1rem;
+      }
+      .book-msg p { margin: 0 0 0.4rem; }
+      .book-alt { color: var(--ink-soft); font-size: 1rem; margin: 0; }
+
+      /* ---------- the library (art gallery) ---------- */
+      .lib-grid { display: grid; gap: 2rem 1.8rem; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 44rem) { .lib-grid { grid-template-columns: 1fr 1fr; } }
+      .lib-item {
+        margin: 0; background: var(--card);
+        border: 1px solid var(--line);
+        padding: 0.85rem 0.85rem 0;
+        box-shadow: 0.5rem 0.5rem 0 color-mix(in srgb, var(--turmeric) 22%, var(--paper));
+      }
+      .lib-item img { width: 100%; height: auto; border: 1px solid var(--line); }
+      .lib-item figcaption { padding: 0.9rem 0.2rem 1.05rem; }
+      .lib-item .lib-title {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: 1.5rem; line-height: 1.15; color: var(--ink);
+      }
+      .lib-item .lib-title .bn { color: var(--accent); font-size: 0.78em; }
+      .lib-item .lib-medium {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.78rem;
+        color: var(--madder); margin: 0.3rem 0 0.45rem;
+      }
+      .lib-item:nth-child(4n+2) .lib-medium { color: var(--ochre); }
+      .lib-item:nth-child(4n+3) .lib-medium { color: var(--indigo); }
+      .lib-item:nth-child(4n) .lib-medium { color: var(--accent); }
+      .lib-item figcaption p { margin: 0; font-size: 0.99rem; color: var(--ink-soft); line-height: 1.55; }
+    
+      
+      .album-head { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 2.1rem; color: var(--shrine-ink); margin: 3rem 0 0.4rem; }
+      .album-head .bn { color: var(--turmeric); font-size: 0.72em; }
+      .album-intro { color: #d8c49c; margin: 0 0 1.6rem; max-width: 44rem; }
+      .unesco-chip { display: inline-block; background: #ffffff; border-radius: 0.35rem; padding: 0.35rem 0.55rem; margin: 0 0 0.6rem; }
+      .unesco-chip img { height: 2.3rem; width: auto; }
+      
+      .hero-sketch { max-width: 17rem; margin: 1.4rem 0 0.2rem; }
+      @media (min-width: 56rem) { .hero { grid-template-columns: 1fr; } }
+      
+      .journey-head { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 2rem; margin: 3rem 0 0.4rem; }
+      .journey-head .bn { color: var(--gerua); font-size: 0.72em; }
+      .journey-intro { color: var(--ink-soft); max-width: 44rem; margin: 0 0 1.4rem; }
+      .journey-grid { display: grid; gap: 1.6rem; }
+      .journey-grid figure { margin: 0; }
+      .journey-grid img { width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0.5rem 0.5rem 0 var(--paper-deep); }
+      .journey-title { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.3rem; margin-top: 0.7rem; }
+      .journey-title .bn { color: var(--gerua); font-size: 0.78em; }
+      .journey-grid figcaption p { color: var(--ink-soft); margin: 0.25rem 0 0; }
+      @media (min-width: 56rem) { .journey-grid { grid-template-columns: 1fr 1fr; } }
+      .postcards { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
+      @media (min-width: 56rem) { .postcards { grid-template-columns: 1fr 1fr; } }
+      .postcard { background: #fffdf4; color: var(--ink); border: 2px dashed #b34a0c; border-radius: 0.5rem; padding: 1.1rem 1.25rem 1.2rem; }
+      .postcard .pc-head { display: flex; justify-content: space-between; align-items: flex-start; }
+      .postcard h4 { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; margin: 0.7rem 0 0.4rem; }
+      .postcard p { margin: 0.3rem 0; line-height: 1.55; }
+      .pc-stamp { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.3rem; color: #9c2b1b; border: 2.5px solid #9c2b1b; border-radius: 50%; width: 4rem; height: 4rem; display: grid; place-items: center; transform: rotate(9deg); opacity: 0.85; flex: none; }
+      .pc-links { font-size: 0.92rem; }
+      .pc-links a, .src-line a { color: #9c2b1b; text-decoration: underline; }
+      .src-line { font-size: 0.9rem; color: var(--ink-soft); }
+      /* ---------- proportion lock (added 2026-11-27) ---------- */
+      img { height: auto; }
+      figure img { height: auto; }
+      .art-fig img, .band figure img, .legacy-grid figure img, .guide-grid figure img, .book-head figure img { height: auto; object-fit: contain; }
+    
+      /* booking buttons: same stacked layout as mobile, on PC too */
+      #bookingView .btn-row { flex-direction: column; align-items: stretch; max-width: 27rem; }
+      #bookingView .btn-row a { justify-content: center; }
+    
+      /* Hero centered (Nirob, 2026-11-28) */
+      .hero { text-align: center; justify-items: center; }
+      .hero-mark { justify-content: center; }
+      .hero .intro, .hero-quote { margin-left: auto; margin-right: auto; }
+      .hero-sketch { display: block; margin-left: auto; margin-right: auto; }
+
+      /* Theme toggle (Nirob, 2026-11-28) */
+      nav.topnav li.theme-li { margin-left: auto; }
+      .theme-toggle {
+        font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1rem;
+        letter-spacing: 0.04em; color: var(--ink); background: transparent;
+        border: 1px solid var(--line); border-radius: 999px; padding: 0.32rem 0.85rem;
+        cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem;
+      }
+      .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+      /* Logo bigger (Nirob, 2026-11-28) */
+      .hero-mark .ektara { height: 7rem; }
+
+      /* Bangla name close to the ektara (Nirob, 2026-11-28) */
+      .hero-mark { gap: 0.3rem; }
+
+      /* English name under the Bangla name, by the logo (Nirob, 2026-11-28) */
+      .hero-names { text-align: left; }
+      .hero .en-name {
+        font-family: "Cormorant Garamond", serif; font-size: 1.02rem; font-weight: 600;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.15rem;
+      }
+
+      /* Bangla name sits at the foot of the ektara (Nirob, 2026-11-28) */
+      .hero-mark { align-items: flex-end; }
+      .hero .bn-name { padding-bottom: 0.5rem; margin-left: -1.4rem; }
+
+      /* Logo and name a bit left (Nirob, 2026-11-28) */
+      .hero-mark { transform: translateX(-1.2rem); }
+
+      /* Language switch (Nirob, 2026-11-28) */
+      .btn-stack { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.3rem 0; }
+      .btn-stack .theme-toggle { justify-content: center; }
+      html[data-lang="bn"] body { font-family: "Noto Serif Bengali", "Source Serif 4", Georgia, serif; }
+      html[data-lang="bn"] h2, html[data-lang="bn"] h3, html[data-lang="bn"] h4,
+      html[data-lang="bn"] nav.topnav a, html[data-lang="bn"] .theme-toggle { font-family: "Noto Serif Bengali", "Cormorant Garamond", serif; }
+
+      /* per-song pages */
+      .sp-head { display: flex; justify-content: space-between; align-items: center; max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 0; }
+      .sp-brand { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+      .sp-all { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .sp-main { max-width: 52rem; margin: 0 auto; padding: 0 1rem 3rem; }
+      .sp-kicker { color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; margin: 1.4rem 0 0; }
+      .sp-title { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; line-height: 1.15; margin: 0.3rem 0 1rem; }
+      .sp-title .t-bn { display: block; font-size: 1.45rem; margin-top: 0.35rem; }
+      .sp-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+      .sp-nav a { color: var(--accent); text-decoration: none; font-weight: 600; max-width: 48%; }
+      .sp-nav .sp-next { margin-left: auto; text-align: right; }
+      .sp-foot { margin-top: 1.6rem; }
+    
