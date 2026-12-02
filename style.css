@@ -587,5 +587,9 @@
       .sp-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
       .sp-nav a { color: var(--accent); text-decoration: none; font-weight: 600; max-width: 48%; }
       .sp-nav .sp-next { margin-left: auto; text-align: right; }
-      .sp-pagemark { text-align: center; color: var(--ink-soft); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1.1rem; }
+      .sp-nav { align-items: center; }
+      .sp-pageno { display: flex; align-items: center; gap: 0.55rem; color: var(--ink-soft); font-size: 0.92rem; white-space: nowrap; }
+      .sp-pageno a { color: var(--accent); text-decoration: none; font-weight: 600; max-width: none; }
+      .sp-pageno .sp-cur { color: var(--ink); font-weight: 700; }
+      .sp-nav .sp-off { color: var(--ink-soft); opacity: 0.45; font-weight: 600; }
       .sp-foot { margin-top: 1.6rem; }
