@@ -298,7 +298,7 @@
         border: 1px solid var(--line); border-radius: 0.35rem;
       }
       .song-tools input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .song-count { color: var(--ink-soft); font-size: 0.95rem; margin: 0.5rem 0 0; } .hero-search { max-width: 36rem; margin: 0 auto 1.1rem; text-align: center; } .hero-search label { font-size: 1.02rem; margin-bottom: 0.3rem; } .hero-search .song-count { font-size: 0.88rem; margin-top: 0.35rem; } .hero-search input { text-align: center; } .match-line { margin: 0.1rem 0 0.7rem; padding: 0.45rem 0.8rem; border-left: 3px solid var(--accent); background: var(--card); color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; } .match-line mark { background: transparent; color: var(--accent); font-weight: 700; }
+      .song-count { color: var(--ink-soft); font-size: 0.95rem; margin: 0.5rem 0 0; } .search-drop { position: absolute; z-index: 60; background: var(--card); border: 1px solid var(--line); border-radius: 0.5rem; box-shadow: 0 14px 34px rgba(0,0,0,0.35); max-height: 60vh; overflow: auto; text-align: left; } .sd-row { display: block; padding: 0.6rem 0.85rem; text-decoration: none; border-bottom: 1px solid var(--line); } .sd-t { display: block; color: var(--ink); font-weight: 700; font-family: "Cormorant Garamond", serif; font-size: 1.08rem; line-height: 1.25; } .sd-t .bn { display: block; font-size: 0.82em; color: var(--accent); font-weight: 600; } .sd-l { display: block; color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.15rem; } .sd-l mark { background: transparent; color: var(--accent); font-weight: 700; } .sd-more { display: block; width: 100%; padding: 0.6rem 0.85rem; background: none; border: 0; color: var(--accent); font-weight: 700; cursor: pointer; text-align: left; font: inherit; } .sd-none { padding: 0.6rem 0.85rem; color: var(--ink-soft); } .hero-search { position: relative; max-width: 36rem; margin: 0 auto 1.1rem; text-align: center; } .hero-search label { font-size: 1.02rem; margin-bottom: 0.3rem; } .hero-search .song-count { font-size: 0.88rem; margin-top: 0.35rem; } .hero-search input { text-align: center; } .match-line { margin: 0.1rem 0 0.7rem; padding: 0.45rem 0.8rem; border-left: 3px solid var(--accent); background: var(--card); color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; } .match-line mark { background: transparent; color: var(--accent); font-weight: 700; }
       .song > button .t-bn { display: block; font-size: 0.62em; color: var(--accent); font-weight: 600; margin-top: 0.15rem; }
       .song .panel h4.lbl { font-family: "Cormorant Garamond", serif; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 0.45rem; }
       .song .panel h4.lbl:first-child { margin-top: 0; }
@@ -22364,16 +22364,150 @@
         var hero = document.getElementById('heroSearch');
         var main = document.getElementById('songSearch');
         if (!hero || !main) return;
+        var box = hero.closest('.hero-search');
+        var drop = document.createElement('div');
+        drop.className = 'search-drop';
+        drop.hidden = true;
+        box.appendChild(drop);
+        function norm(s) {
+          return (s || '').toLowerCase().normalize('NFC')
+            .replace(/[‌‍]/g, '')
+            .replace(/[।॥.,;:'"‘’“”«»—–\-()\[\]{}?!\/\\]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+        var data = null;
+        function buildData() {
+          data = [];
+          document.querySelectorAll('#songList .song').forEach(function (s) {
+            var link = s.querySelector('.t a');
+            if (!link) return;
+            var lines = [];
+            function grab(el) {
+              if (!el) return;
+              el.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) {
+                var t = h.replace(/<[^>]*>/g, '').trim();
+                if (t) lines.push(t);
+              });
+            }
+            grab(s.querySelector('.bn-lines'));
+            grab(s.querySelector('.en-lines'));
+            var bnEl = link.querySelector('.t-bn');
+            var enText = '';
+            link.childNodes.forEach(function (n) {
+              if (n.nodeType === 3) enText += n.textContent;
+            });
+            var lineNorm = lines.map(norm);
+            data.push({
+              href: link.getAttribute('href'),
+              en: enText.trim(),
+              bn: bnEl ? bnEl.textContent.trim() : '',
+              title: norm(link.textContent),
+              lines: lines,
+              lineNorm: lineNorm,
+              text: norm(link.textContent) + ' ' + lineNorm.join(' ')
+            });
+          });
+        }
+        function snippetEl(line, raw) {
+          var span = document.createElement('span');
+          span.className = 'sd-l';
+          var at = raw ? line.toLowerCase().indexOf(raw.toLowerCase()) : -1;
+          if (at >= 0) {
+            span.appendChild(document.createTextNode(line.slice(0, at)));
+            var mk = document.createElement('mark');
+            mk.textContent = line.slice(at, at + raw.length);
+            span.appendChild(mk);
+            span.appendChild(document.createTextNode(line.slice(at + raw.length)));
+          } else {
+            span.textContent = line;
+          }
+          return span;
+        }
+        function hide() { drop.hidden = true; }
+        function render() {
+          var raw = hero.value.trim();
+          var q = norm(raw);
+          if (!q) { hide(); return; }
+          if (!data) buildData();
+          var words = q.split(' ');
+          var hits = [];
+          data.forEach(function (d) {
+            var snip = -1;
+            if (d.title.indexOf(q) !== -1) {
+              snip = d.lines.length ? 0 : -1;
+            } else {
+              for (var j = 0; j < d.lineNorm.length; j++) {
+                if (d.lineNorm[j].indexOf(q) !== -1) { snip = j; break; }
+              }
+              if (snip === -1 && words.every(function (w) { return d.text.indexOf(w) !== -1; })) {
+                for (var k = 0; k < d.lineNorm.length; k++) {
+                  if (words.some(function (w) { return d.lineNorm[k].indexOf(w) !== -1; })) { snip = k; break; }
+                }
+              }
+            }
+            if (snip >= 0) hits.push({ d: d, snip: snip });
+          });
+          drop.textContent = '';
+          if (!hits.length) {
+            var none = document.createElement('div');
+            none.className = 'sd-none';
+            none.textContent = 'No song found — try another word or line.';
+            drop.appendChild(none);
+          } else {
+            hits.slice(0, 8).forEach(function (h) {
+              var a = document.createElement('a');
+              a.className = 'sd-row';
+              a.href = h.d.href;
+              var t = document.createElement('span');
+              t.className = 'sd-t';
+              t.textContent = h.d.en;
+              if (h.d.bn) {
+                var b = document.createElement('span');
+                b.className = 'bn';
+                b.textContent = h.d.bn;
+                t.appendChild(b);
+              }
+              a.appendChild(t);
+              a.appendChild(snippetEl(h.d.lines[h.snip], raw));
+              drop.appendChild(a);
+            });
+            if (hits.length > 8) {
+              var more = document.createElement('button');
+              more.type = 'button';
+              more.className = 'sd-more';
+              more.textContent = 'See all ' + hits.length + ' matches in the Songs section ↓';
+              more.addEventListener('click', function () {
+                hide();
+                var el = document.getElementById('songs');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              });
+              drop.appendChild(more);
+            }
+          }
+          drop.style.top = (hero.offsetTop + hero.offsetHeight + 6) + 'px';
+          drop.style.left = hero.offsetLeft + 'px';
+          drop.style.width = hero.offsetWidth + 'px';
+          drop.hidden = false;
+        }
         hero.addEventListener('input', function () {
           main.value = hero.value;
           main.dispatchEvent(new Event('input', { bubbles: true }));
+          render();
         });
+        hero.addEventListener('focus', render);
         hero.addEventListener('keydown', function (e) {
           if (e.key === 'Enter') {
             e.preventDefault();
+            hide();
             var el = document.getElementById('songs');
             if (el) el.scrollIntoView({ behavior: 'smooth' });
+          } else if (e.key === 'Escape') {
+            hide();
           }
+        });
+        document.addEventListener('pointerdown', function (e) {
+          if (!box.contains(e.target)) hide();
         });
       })();
     </script>
