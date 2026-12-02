@@ -298,7 +298,7 @@
         border: 1px solid var(--line); border-radius: 0.35rem;
       }
       .song-tools input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .song-count { color: var(--ink-soft); font-size: 0.95rem; margin: 0.5rem 0 0; }
+      .song-count { color: var(--ink-soft); font-size: 0.95rem; margin: 0.5rem 0 0; } .match-line { margin: 0.1rem 0 0.7rem; padding: 0.45rem 0.8rem; border-left: 3px solid var(--accent); background: var(--card); color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; } .match-line mark { background: transparent; color: var(--accent); font-weight: 700; }
       .song > button .t-bn { display: block; font-size: 0.62em; color: var(--accent); font-weight: 600; margin-top: 0.15rem; }
       .song .panel h4.lbl { font-family: "Cormorant Garamond", serif; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 0.45rem; }
       .song .panel h4.lbl:first-child { margin-top: 0; }
@@ -882,7 +882,7 @@
         </figure>
         <div class="song-tools">
           <label data-i18n="62" for="songSearch">Search the songs · <span class="bn">গান খুঁজুন</span></label>
-          <input data-i18n-ph="0" type="search" id="songSearch" placeholder="Type a title or a word — e.g. bird, পাখি, caste, moon…" autocomplete="off" />
+          <input data-i18n-ph="0" type="search" id="songSearch" placeholder="Type a title or any line — e.g. বামন চিনি পৈতায়, bird, caste…" autocomplete="off" />
           <p class="song-count" id="songCount" aria-live="polite"></p>
         </div>
         <div class="song-list" id="songList">
@@ -22260,25 +22260,94 @@
         syncToggle();
         showDefaultCount();
         if (search) {
+          var songData = null;
+          function norm(s) {
+            return (s || '').toLowerCase().normalize('NFC')
+              .replace(/[‌‍]/g, '')
+              .replace(/[।॥.,;:'"‘’“”«»—–\-()\[\]{}?!\/\\]/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+          }
+          function buildData() {
+            songData = [];
+            songs.forEach(function (s) {
+              var lines = [];
+              function grab(el) {
+                if (!el) return;
+                el.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) {
+                  var t = h.replace(/<[^>]*>/g, '').trim();
+                  if (t) lines.push(t);
+                });
+              }
+              grab(s.querySelector('.bn-lines'));
+              grab(s.querySelector('.en-lines'));
+              var ml = document.createElement('div');
+              ml.className = 'match-line';
+              ml.hidden = true;
+              s.insertBefore(ml, s.querySelector('.panel'));
+              var title = s.querySelector('.t');
+              songData.push({
+                title: norm(title ? title.textContent : ''),
+                lines: lines,
+                lineNorm: lines.map(norm),
+                text: norm(s.textContent),
+                ml: ml
+              });
+            });
+          }
+          function showLine(d, idx, raw) {
+            var line = d.lines[idx];
+            var at = raw ? line.toLowerCase().indexOf(raw.toLowerCase()) : -1;
+            d.ml.textContent = '';
+            if (at >= 0) {
+              d.ml.appendChild(document.createTextNode(line.slice(0, at)));
+              var mk = document.createElement('mark');
+              mk.textContent = line.slice(at, at + raw.length);
+              d.ml.appendChild(mk);
+              d.ml.appendChild(document.createTextNode(line.slice(at + raw.length)));
+            } else {
+              d.ml.textContent = line;
+            }
+            d.ml.hidden = false;
+          }
           search.addEventListener('input', function () {
-            var q = search.value.trim().toLowerCase();
+            var raw = search.value.trim();
+            var q = norm(raw);
             if (!q) {
               list.classList.remove('searching');
               songs.forEach(function (s) { s.style.display = ''; });
+              if (songData) songData.forEach(function (d) { d.ml.hidden = true; });
               if (noSongs) noSongs.hidden = true;
               showDefaultCount();
               return;
             }
+            if (!songData) buildData();
             list.classList.add('searching');
+            var words = q.split(' ');
             var shown = 0;
-            songs.forEach(function (s) {
-              var hit = s.textContent.toLowerCase().indexOf(q) !== -1;
-              if (hit) {
-                s.style.display = s.classList.contains('extra-song') ? 'block' : '';
-                shown++;
-              } else {
-                s.style.display = 'none';
+            songs.forEach(function (s, i) {
+              var d = songData[i];
+              var hitLine = -1;
+              if (d.title.indexOf(q) === -1) {
+                for (var j = 0; j < d.lineNorm.length; j++) {
+                  if (d.lineNorm[j].indexOf(q) !== -1) { hitLine = j; break; }
+                }
+                if (hitLine === -1) {
+                  var all = words.every(function (w) { return d.text.indexOf(w) !== -1; });
+                  if (!all) {
+                    s.style.display = 'none';
+                    d.ml.hidden = true;
+                    return;
+                  }
+                  for (var k = 0; k < d.lineNorm.length; k++) {
+                    if (words.some(function (w) { return d.lineNorm[k].indexOf(w) !== -1; })) { hitLine = k; break; }
+                  }
+                }
               }
+              s.style.display = s.classList.contains('extra-song') ? 'block' : '';
+              shown++;
+              if (hitLine >= 0) showLine(d, hitLine, raw);
+              else d.ml.hidden = true;
             });
             showCount(shown);
             if (noSongs) noSongs.hidden = shown !== 0;
