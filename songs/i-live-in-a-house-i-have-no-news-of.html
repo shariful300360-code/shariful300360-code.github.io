@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>try { if (localStorage.getItem("lalon-theme") === "dark") { document.documentElement.dataset.theme = "dark"; } } catch (e) {}</script>
     <meta name="description" content="A man homeless inside his own house." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#b34a0c" />
@@ -16,7 +17,7 @@
   <body>
     <header class="sp-head">
       <a class="sp-brand" href="https://lalonshai.com/">Lalonshai.com</a>
-      <a class="sp-all" href="https://lalonshai.com/#songs">← All songs</a>
+      <span class="sp-head-r"><a class="sp-all" href="https://lalonshai.com/#songs">← All songs</a> <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode"><span aria-hidden="true">☾</span> Dark</button></span>
     </header>
     <main class="sp-main">
       <p class="sp-kicker">Song 120 · ১২০ — Lalon Geeti</p>
@@ -45,5 +46,6 @@
       <nav class="sp-nav"><a class="sp-prev" href="in-whose-heart-the-guru-s-form-flashes.html">← Previous</a><span class="sp-pageno"><a href="everyone-asks-what-caste-lalon-is.html">1</a><span class="sp-sep">·</span><span class="sp-cur">Page 120</span><span class="sp-sep">·</span><a href="i-sit-here-unable-to-cross.html">927</a></span><a class="sp-next" href="four-moons-in-the-world-of-feeling.html">Next →</a></nav>
       <p class="sp-foot"><a href="https://lalonshai.com/#songs">← Back to all songs</a></p>
     </main>
+    <script>(function(){var b=document.getElementById('themeToggle');if(!b)return;function s(){var d=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.innerHTML=d?'<span aria-hidden="true">☀</span> Light':'<span aria-hidden="true">☾</span> Dark';}b.addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark';if(d){delete document.documentElement.dataset.theme;}else{document.documentElement.dataset.theme='dark';}try{localStorage.setItem('lalon-theme',d?'light':'dark');}catch(e){}s();});s();})();</script>
   </body>
 </html>

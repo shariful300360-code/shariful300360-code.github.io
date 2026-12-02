@@ -580,6 +580,7 @@
       .sp-head { display: flex; justify-content: space-between; align-items: center; max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 0; }
       .sp-brand { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 700; color: var(--ink); text-decoration: none; }
       .sp-all { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .sp-head-r { display: flex; align-items: center; gap: 0.6rem; }
       .sp-main { max-width: 52rem; margin: 0 auto; padding: 0 1rem 3rem; }
       .sp-kicker { color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; margin: 1.4rem 0 0; }
       .sp-title { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; line-height: 1.15; margin: 0.3rem 0 1rem; }
