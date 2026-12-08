@@ -594,3 +594,47 @@
       .sp-pageno .sp-cur { color: var(--ink); font-weight: 700; }
       .sp-nav .sp-off { color: var(--ink-soft); opacity: 0.45; font-weight: 600; }
       .sp-foot { margin-top: 1.6rem; }
+
+/* ---------- song pages — Layouts A/D/E (staged 2026-12-09) ---------- */
+/* Classic (A) sage, Verse (D) ochre, Minimal (E) teal. Layout C dropped. */
+body.lay-a { --accent: #5f7d5a; --accent-soft: #7fa074; }
+body.lay-d { --accent: #8a6d1a; --accent-soft: #a8892e; }
+body.lay-e { --accent: #0f766e; --accent-soft: #2a8f86; }
+html[data-theme="dark"] body.lay-a { --accent: #a8c39e; --accent-soft: #8fae85; }
+html[data-theme="dark"] body.lay-d { --accent: #d9b45a; --accent-soft: #c39a3e; }
+html[data-theme="dark"] body.lay-e { --accent: #5fb3a8; --accent-soft: #4a9a8f; }
+
+/* Related songs + Sources box (all three layouts) */
+body.lay-a .related, body.lay-a .sources,
+body.lay-d .related, body.lay-d .sources,
+body.lay-e .related, body.lay-e .sources { margin-top: 2.2rem; }
+body.lay-a .related h3, body.lay-a .sources h3,
+body.lay-d .related h3, body.lay-d .sources h3,
+body.lay-e .related h3, body.lay-e .sources h3 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; margin: 0 0 0.6rem; }
+body.lay-a .related ul, body.lay-a .sources ul,
+body.lay-d .related ul, body.lay-d .sources ul,
+body.lay-e .related ul, body.lay-e .sources ul { list-style: none; margin: 0 0 0.9rem; padding: 0; }
+body.lay-a .related li, body.lay-a .sources li,
+body.lay-d .related li, body.lay-d .sources li,
+body.lay-e .related li, body.lay-e .sources li { margin: 0.35rem 0; }
+body.lay-a .related a, body.lay-a .sources a,
+body.lay-d .related a, body.lay-d .sources a,
+body.lay-e .related a, body.lay-e .sources a { color: var(--accent); }
+body.lay-a .sources, body.lay-d .sources, body.lay-e .sources { background: var(--card); border: 1px solid var(--line); border-radius: 0.4rem; padding: 1.1rem 1.3rem; }
+body.lay-a .sources h3, body.lay-d .sources h3, body.lay-e .sources h3 { margin-top: 0; }
+body.lay-a .sources h4, body.lay-d .sources h4, body.lay-e .sources h4 { margin: 1rem 0 0.3rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+body.lay-a .sources .src-note, body.lay-d .sources .src-note, body.lay-e .sources .src-note { color: var(--ink-soft); font-size: 0.85rem; margin: 0.9rem 0 0; }
+
+/* Verse (D): large title, centred pull-quote of the closing verse, narrow centred lyrics */
+body.lay-d .sp-title { font-size: 2.9rem; }
+body.lay-d .pull { margin: 1.6rem 0 1.8rem; padding: 1.2rem 1.4rem 1.1rem; text-align: center; background: var(--card); border: none; border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); }
+body.lay-d .pull .q-bn { font-family: "Noto Serif Bengali", serif; font-size: 1.3rem; line-height: 1.9; margin: 0 0 0.5rem; }
+body.lay-d .pull .q-en { font-style: italic; color: var(--ink-soft); margin: 0; font-size: 1rem; }
+body.lay-d .song .panel h4.lbl, body.lay-d .song .panel .bn-lines, body.lay-d .song .panel .en-lines { max-width: 35rem; margin-left: auto; margin-right: auto; }
+
+/* Minimal (E): large type, plain summaries */
+body.lay-e .sp-title { font-size: 2.75rem; }
+body.lay-e .song .panel .bn-lines { font-size: 1.4rem; }
+body.lay-e .song .panel .en-lines { font-size: 1.25rem; }
+body.lay-e .song .panel .sum { background: transparent; border: none; border-top: 1px solid var(--line); padding: 0.9rem 0 0; }
+body.lay-e .song .panel .sum .sum-tag { color: var(--ink-soft); }
