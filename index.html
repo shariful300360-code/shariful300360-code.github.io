@@ -7,6 +7,12 @@
     <meta name="description" content="Lalon Shai (c. 1774–1890), the Baul saint of Cheuriya, Kushtia — his life, his philosophy of the Man of the Heart, and the songs of the Lalon Geeti. Book a Lalon local guide for Cheuriya, Shilaidaha and Kushtia sightseeing." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#04150e" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lalon Shai" />
     <link rel="canonical" href="https://lalonshai.com/" />
     <link rel="icon" type="image/webp" href="img/bfcdb69586d5.webp" />
     <title>Lalon Shai — Life, Songs, Philosophy | Local Guide in Kushtia</title>
@@ -3331,6 +3337,13 @@
           });
         }
       })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>
