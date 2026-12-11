@@ -1,39 +1,23 @@
 
-      :root {
-        color-scheme: light;
-        --paper: #ffffff;
-        --paper-deep: #efdcae;
-        --card: #fffdf4;
-        --ink: #2a1a0c;
-        --ink-soft: #6b4a26;
-        --accent: #b34a0c;
-        --accent-soft: #d96c1e;
-        --ochre: #a86e06;
-        --turmeric: #d99a16;
-        --madder: #a52a1c;
-        --indigo: #2f4361;
-        --line: #dfc28c;
-        --shrine-band: #241430;
-        --shrine-ink: #f3e7cd;
+:root {
+        color-scheme: dark;
+        --bg:#04150e; --bg-soft:#061c11; --surface:#0a2a1c; --surface-2:#0d3322;
+        --ink:#f3ecd9; --ink-soft:#c3cdb4; --ink-faint:#8fa184;
+        --line:rgba(243,236,217,.15);
+        --terra:#e9a13b; --terra-deep:#f0b95e;
+        --gold:#d9a441; --gold-bright:#f0c75e;
+        --river:#159a6c; --river-bright:#3ddc97;
+        --night:#03100a; --night-2:#07271a;
+        --hero-ink:#f6f0dc; --hero-soft:#b9c8ab;
+        --shadow:0 20px 48px rgba(0,0,0,.55); --shadow-sm:0 10px 26px rgba(0,0,0,.4);
+        --radius:20px;
+        /* legacy names kept so existing rules work unchanged, remapped to emerald */
+        --paper:#04150e; --paper-deep:#061c11; --card:#0a2a1c;
+        --accent:#d9a441; --accent-soft:#f0c75e;
+        --ochre:#e9a13b; --turmeric:#d9a441; --madder:#e9a13b; --indigo:#3ddc97;
+        --shrine-band:#03100a; --shrine-ink:#f3ecd9;
       }
       
-      html[data-theme="dark"] {
-        color-scheme: dark;
-        --paper: #000000;
-        --paper-deep: #050505;
-        --card: #0a0a0a;
-        --ink: #f2e4c4;
-        --ink-soft: #cda972;
-        --accent: #f08c3c;
-        --accent-soft: #eda87e;
-        --ochre: #e8b13c;
-        --turmeric: #e8b13c;
-        --madder: #e0684f;
-        --indigo: #93a9cf;
-        --line: #4d3517;
-        --shrine-band: #000000;
-        --shrine-ink: #f3e7cd;
-      }
       
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -44,8 +28,8 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family: "Source Serif 4", Georgia, serif;
-        font-size: 1.075rem;
+        font-family: "Hind Siliguri", "Noto Serif Bengali", sans-serif;
+        font-size: 17px;
         line-height: 1.65;
       }
       .bn { font-family: "Noto Serif Bengali", "Source Serif 4", serif; }
@@ -61,7 +45,7 @@
       /* ---------- nav ---------- */
       nav.topnav {
         position: sticky; top: 0; z-index: 20;
-        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        background: rgba(4,21,14,.82);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid var(--line);
       }
@@ -245,15 +229,15 @@
       .band section { padding: 3.5rem 0 3.5rem; }
       .band h2 { color: var(--shrine-ink); }
       .band h2 .bn { color: var(--ochre); }
-      .band .sec-head p.lede { color: #d8c49c; }
+      .band .sec-head p.lede { color: var(--hero-soft); }
       .band-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
       @media (min-width: 56rem) { .band-grid { grid-template-columns: 1.1fr 0.9fr; } }
       .band figure { margin: 0 0 2rem; }
-      .band figure img { border: 1px solid #57401f; }
-      .band figcaption { color: #c9b183; }
-      .band .prose p { color: #eadfc2; }
+      .band figure img { border: 1px solid var(--line); }
+      .band figcaption { color: var(--ink-soft); }
+      .band .prose p { color: var(--hero-ink); }
       .band dl.visit { margin: 1.5rem 0 0; }
-      .band dl.visit div { padding: 0.8rem 0; border-top: 1px solid #57401f; display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; }
+      .band dl.visit div { padding: 0.8rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; }
       .band dl.visit dt { font-family: "Cormorant Garamond", serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; color: var(--ochre); padding-top: 0.2rem; }
       .band dl.visit dd { margin: 0; }
       @media (max-width: 34rem) { .band dl.visit div { grid-template-columns: 1fr; gap: 0.2rem; } }
@@ -264,7 +248,7 @@
       .legacy-grid figure { margin: 0; }
       .legacy-grid figure img { border: 1px solid var(--line); }
       footer {
-        margin-top: 4.5rem; border-top: 1px solid var(--line);
+        margin-top: 4.5rem; background: #020b06; border-top: 1px solid var(--line);
         padding: 2rem 0 3rem; color: var(--ink-soft); font-size: 0.95rem;
       }
       footer .wrap { display: grid; gap: 0.6rem; }
@@ -353,13 +337,13 @@
 
       /* akhra band — deep indigo-plum night, saffron headings */
       .band {
-        background: linear-gradient(168deg, var(--shrine-band) 0%, #3a1508 78%, #471b08 100%);
+        background: linear-gradient(168deg, var(--shrine-band) 0%, var(--night-2) 78%, var(--surface-2) 100%);
       }
       .band h2 .bn { color: var(--turmeric); }
       .band dl.visit dt { color: var(--turmeric); }
 
       /* nav + footer colour touches */
-      nav.topnav { border-bottom: 2px dashed var(--line); }
+      nav.topnav { border-bottom: 1px solid rgba(240,199,94,.14); }
       nav.topnav li:nth-child(4n+2) a:hover { color: var(--madder); }
       nav.topnav li:nth-child(4n+3) a:hover { color: var(--ochre); }
       nav.topnav li:nth-child(4n) a:hover { color: var(--indigo); }
@@ -412,8 +396,8 @@
       }
       .btn-book { background: var(--madder); color: #fff6e6; border: 2px solid var(--madder); }
       .btn-book:hover { background: var(--accent); border-color: var(--accent); color: #fff6e6; }
-      .btn-wa { background: #25d366; color: #08351c; border: 2px solid #128c4b; }
-      .btn-wa:hover { background: #1fbf5b; color: #08351c; }
+      .btn-wa { background: #1fa855; color: #08351c; border: 2px solid #178f47; }
+      .btn-wa:hover { background: #178f47; color: #08351c; }
       .btn-wa svg { width: 1.25rem; height: 1.25rem; flex: none; }
       .hero-actions { margin-top: 1.9rem; }
 
@@ -493,8 +477,8 @@
       
       .album-head { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 2.1rem; color: var(--shrine-ink); margin: 3rem 0 0.4rem; }
       .album-head .bn { color: var(--turmeric); font-size: 0.72em; }
-      .album-intro { color: #d8c49c; margin: 0 0 1.6rem; max-width: 44rem; }
-      .unesco-chip { display: inline-block; background: #ffffff; border-radius: 0.35rem; padding: 0.35rem 0.55rem; margin: 0 0 0.6rem; }
+      .album-intro { color: var(--hero-soft); margin: 0 0 1.6rem; max-width: 44rem; }
+      .unesco-chip { display: inline-block; background: var(--surface); border-radius: 0.35rem; padding: 0.35rem 0.55rem; margin: 0 0 0.6rem; }
       .unesco-chip img { height: 2.3rem; width: auto; }
       
       .hero-sketch { max-width: 17rem; margin: 1.4rem 0 0.2rem; }
@@ -512,13 +496,13 @@
       @media (min-width: 56rem) { .journey-grid { grid-template-columns: 1fr 1fr; } }
       .postcards { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
       @media (min-width: 56rem) { .postcards { grid-template-columns: 1fr 1fr; } }
-      .postcard { background: #fffdf4; color: var(--ink); border: 2px dashed #b34a0c; border-radius: 0.5rem; padding: 1.1rem 1.25rem 1.2rem; }
+      .postcard { background: var(--surface); color: var(--ink); border: 2px dashed var(--gold); border-radius: 0.5rem; padding: 1.1rem 1.25rem 1.2rem; }
       .postcard .pc-head { display: flex; justify-content: space-between; align-items: flex-start; }
       .postcard h4 { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; margin: 0.7rem 0 0.4rem; }
       .postcard p { margin: 0.3rem 0; line-height: 1.55; }
-      .pc-stamp { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.3rem; color: #9c2b1b; border: 2.5px solid #9c2b1b; border-radius: 50%; width: 4rem; height: 4rem; display: grid; place-items: center; transform: rotate(9deg); opacity: 0.85; flex: none; }
+      .pc-stamp { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.3rem; color: var(--terra); border: 2.5px solid var(--terra); border-radius: 50%; width: 4rem; height: 4rem; display: grid; place-items: center; transform: rotate(9deg); opacity: 0.85; flex: none; }
       .pc-links { font-size: 0.92rem; }
-      .pc-links a, .src-line a { color: #9c2b1b; text-decoration: underline; }
+      .pc-links a, .src-line a { color: var(--terra); text-decoration: underline; }
       .src-line { font-size: 0.9rem; color: var(--ink-soft); }
       /* ---------- proportion lock (added 2026-11-27) ---------- */
       img { height: auto; }
@@ -538,27 +522,6 @@
       .hero figure.hero-sketch { max-width: 16rem; margin: 1.4rem auto 0.2rem; }
 
       /* Theme toggle (Nirob, 2026-11-28) */
-      nav.topnav li.theme-li { margin-left: auto; }
-      .theme-toggle {
-        font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1rem;
-        letter-spacing: 0.04em; color: var(--ink); background: transparent;
-        border: 1px solid var(--line); border-radius: 999px; padding: 0.32rem 0.85rem;
-        cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.2rem;
-      }
-      .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-      /* Logo bigger (Nirob, 2026-11-28) */
-      .hero-mark .ektara { height: 7rem; }
-
-      /* Bangla name close to the ektara (Nirob, 2026-11-28) */
-      .hero-mark { gap: 0.3rem; }
-
-      /* English name under the Bangla name, by the logo (Nirob, 2026-11-28) */
-      .hero-names { text-align: left; }
-      .hero .en-name {
-        font-family: "Cormorant Garamond", serif; font-size: 1.02rem; font-weight: 600;
-        letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.15rem;
-      }
 
       /* Bangla name sits at the foot of the ektara (Nirob, 2026-11-28) */
       .hero-mark { align-items: flex-end; }
@@ -569,10 +532,9 @@
 
       /* Language switch (Nirob, 2026-11-28) */
       .btn-stack { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.3rem 0; }
-      .btn-stack .theme-toggle { justify-content: center; }
       html[data-lang="bn"] body { font-family: "Noto Serif Bengali", "Source Serif 4", Georgia, serif; }
       html[data-lang="bn"] h2, html[data-lang="bn"] h3, html[data-lang="bn"] h4,
-      html[data-lang="bn"] nav.topnav a, html[data-lang="bn"] .theme-toggle { font-family: "Noto Serif Bengali", "Cormorant Garamond", serif; }
+      html[data-lang="bn"] nav.topnav a { font-family: "Noto Serif Bengali", "Cormorant Garamond", serif; }
 
       .song .t a { color: inherit; text-decoration: none; }
     
@@ -595,14 +557,11 @@
       .sp-nav .sp-off { color: var(--ink-soft); opacity: 0.45; font-weight: 600; }
       .sp-foot { margin-top: 1.6rem; }
 
-/* ---------- song pages — Layouts A/D/E (staged 2026-12-09) ---------- */
-/* Classic (A) sage, Verse (D) ochre, Minimal (E) teal. Layout C dropped. */
-body.lay-a { --accent: #5f7d5a; --accent-soft: #7fa074; }
-body.lay-d { --accent: #8a6d1a; --accent-soft: #a8892e; }
-body.lay-e { --accent: #0f766e; --accent-soft: #2a8f86; }
-html[data-theme="dark"] body.lay-a { --accent: #a8c39e; --accent-soft: #8fae85; }
-html[data-theme="dark"] body.lay-d { --accent: #d9b45a; --accent-soft: #c39a3e; }
-html[data-theme="dark"] body.lay-e { --accent: #5fb3a8; --accent-soft: #4a9a8f; }
+/* ---------- song pages — Layouts A/D/E, emerald Option 5 (staged 2026-12-11) ---------- */
+/* Dark-only. Classic (A) gold, Verse (D) river-bright, Minimal (E) terra. */
+body.lay-a { --accent: #d9a441; --accent-soft: #f0c75e; }
+body.lay-d { --accent: #3ddc97; --accent-soft: #159a6c; }
+body.lay-e { --accent: #e9a13b; --accent-soft: #f0b95e; }
 
 /* Related songs + Sources box (all three layouts) */
 body.lay-a .related, body.lay-a .sources,
@@ -624,6 +583,11 @@ body.lay-a .sources, body.lay-d .sources, body.lay-e .sources { background: var(
 body.lay-a .sources h3, body.lay-d .sources h3, body.lay-e .sources h3 { margin-top: 0; }
 body.lay-a .sources h4, body.lay-d .sources h4, body.lay-e .sources h4 { margin: 1rem 0 0.3rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
 body.lay-a .sources .src-note, body.lay-d .sources .src-note, body.lay-e .sources .src-note { color: var(--ink-soft); font-size: 0.85rem; margin: 0.9rem 0 0; }
+
+/* About this song essay (only the verified songs carry one) */
+.about-song { margin-top: 2.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.4rem; padding: 1.1rem 1.3rem; }
+.about-song h3 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; margin: 0 0 0.6rem; }
+.about-song p { margin: 0; font-size: 1.05rem; line-height: 1.65; }
 
 /* Verse (D): large title, centred pull-quote of the closing verse, narrow centred lyrics */
 body.lay-d .sp-title { font-size: 2.9rem; }
