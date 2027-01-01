@@ -614,3 +614,17 @@ body.lay-e .song .panel .bn-lines { font-size: 1.4rem; }
 body.lay-e .song .panel .en-lines { font-size: 1.25rem; }
 body.lay-e .song .panel .sum { background: transparent; border: none; border-top: 1px solid var(--line); padding: 0.9rem 0 0; }
 body.lay-e .song .panel .sum .sum-tag { color: var(--ink-soft); }
+
+/* Accessible headings, breadcrumb and narrow-screen navigation. */
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px}
+.sp-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;font-size:.9rem;color:var(--ink-soft);margin:1rem 0}
+.sp-breadcrumb a{text-decoration:underline}
+.song .panel h2.lbl{font-family:inherit;font-size:.95rem;font-weight:700;line-height:1.4;margin:1rem 0 .4rem;letter-spacing:.04em}
+body.lay-d .song .panel h2.lbl{max-width:35rem;margin-left:auto;margin-right:auto}
+.related h2,.sources h2,.variant-note h2{font-size:1.5rem;margin:0 0 .65rem}
+.sources h3{font-family:inherit;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin:1rem 0 .3rem}
+.variant-note{margin:1.5rem 0;padding:1rem;border:1px solid var(--line);border-radius:.4rem;background:var(--surface)}
+.variant-note p{margin:0}
+.sp-title,.sp-main,.sp-nav a,.sources a{overflow-wrap:anywhere}
+@media(max-width:480px){.sp-nav{flex-wrap:wrap;gap:.6rem}.sp-nav .sp-pageno{order:3;flex-basis:100%;justify-content:center}.sp-nav .sp-prev,.sp-nav .sp-next{max-width:48%}.sp-title,body.lay-d .sp-title,body.lay-e .sp-title{font-size:clamp(1.7rem,7vw,2.3rem)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
