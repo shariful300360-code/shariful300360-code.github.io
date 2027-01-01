@@ -454,6 +454,20 @@
       }
       .mq-sep { color: var(--river-bright); font-size: 1rem; align-self: center; }
 
+
+      /* ---------- exclusive bulletin (hidden until items added) ---------- */
+      .exclusive-bulletin { display: none; overflow: hidden; position: relative;
+        border-bottom: 1px solid var(--line); background: rgba(3,16,10,.55); padding: .6rem 0; }
+      .exclusive-bulletin.on { display: block; }
+      .exclusive-bulletin .eb-label { position:absolute; left:0; top:0; bottom:0; z-index:2;
+        display:flex; align-items:center; padding:0 .8rem; background:var(--gold-bright);
+        color:#04150e; font-weight:700; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+      .eb-track { display:flex; gap:3rem; width:max-content; padding-left:7.5rem;
+        animation: scrollx 40s linear infinite; }
+      .exclusive-bulletin:hover .eb-track, .exclusive-bulletin:focus-within .eb-track { animation-play-state: paused; }
+      .eb-item { color: var(--gold-bright); white-space: nowrap; text-decoration: none; font-size: 1rem; }
+      .eb-item:hover { text-decoration: underline; }
+
       /* ---------- river ---------- */
       .river-svg {
         position: absolute; left: 0; bottom: -6px; z-index: 1;
@@ -931,6 +945,20 @@
         </ul>
       </div>
     </header>
+    <!-- EXCLUSIVE BULLETIN: add items here ONLY when Nirob gives exclusive news/event.
+         Example: <a class="eb-item" href="/events.html">✦ 12 Jan — Event name, venue</a>
+         Ticker stays hidden while empty; adding one item auto-shows + scrolls it. -->
+    <div class="exclusive-bulletin" id="exclusive-bulletin" aria-label="Exclusive bulletin">
+      <span class="eb-label">Exclusive</span>
+      <div class="eb-track" id="eb-track">
+      </div>
+    </div>
+    <script>
+      (function(){var t=document.getElementById('eb-track');if(!t)return;
+        var items=t.querySelectorAll('.eb-item');if(!items.length)return;
+        t.innerHTML+=t.innerHTML;document.getElementById('exclusive-bulletin').classList.add('on');})();
+    </script>
+
     <section class="hero-bg" aria-label="Introduction">
       <div class="stars" aria-hidden="true"></div>
       <div class="fireflies" aria-hidden="true"></div>
